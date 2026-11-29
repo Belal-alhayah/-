@@ -1,0 +1,36 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // غيّر الإيميل ده لإيميل المالك (نفس اللي في firebase-config.js)
+    function isAdmin() {
+      return request.auth != null && request.auth.token.email == 'admin@example.com';
+    }
+    function okStr(k, n) {
+      return !(k in request.resource.data) ||
+        (request.resource.data[k] is string && request.resource.data[k].size() <= n);
+    }
+    match /messages/{id} {
+      allow create: if request.resource.data.keys().hasOnly(
+          ['publicId','toEmail','toName','fromName','subject','body','theme','createdAt','readAt'])
+        && request.resource.data.keys().hasAll(['publicId','toEmail','body','theme','createdAt'])
+        && request.resource.data.publicId == id && id.size() >= 20
+        && request.resource.data.toEmail is string && request.resource.data.toEmail.size() <= 200
+        && request.resource.data.body is string
+        && request.resource.data.body.size() > 0 && request.resource.data.body.size() <= 3000
+        && okStr('toName', 30) && okStr('fromName', 30) && okStr('subject', 80)
+        && request.resource.data.theme in ['thanks','love','apology','congrats']
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.readAt == null;
+      // اللي معاه اللينك (الـ ID) يقدر يفتح رسالة واحدة
+      allow get: if true;
+      // المالك بس يشوف كل الرسائل
+      allow list: if isAdmin();
+      // أي حد يسجل "اتقرأت" مرة واحدة، ولا يغير حاجة تانية
+      allow update: if resource.data.readAt == null
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['readAt'])
+        && request.resource.data.readAt == request.time;
+      // ممنوع الحذف من الموقع (الحذف من Firebase Console بس)
+      allow delete: if false;
+    }
+  }
+}
