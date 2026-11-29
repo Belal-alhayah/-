@@ -1,56 +1,49 @@
-# رسالة سرية 🤍 (نسخة Firebase) — خطوة بخطوة
+# همسة 🤍 — رسايل مجهولة على GitHub Pages
+
+## الفكرة
+- كل واحد يعمل صفحة باسم مستخدم، ويشارك لينكها: `.../#u=اسمك`
+- أي حد يفتح اللينك يبعت له رسالة مجهولة (من غير تسجيل).
+- صاحب الصفحة يدخل ويقرا رسايله في صندوقه، ويقدر يخفيها.
+- المالك (kingofegypt08@gmail.com) يشوف كل الرسايل في لوحة خاصة.
+- الموقع ملفات ثابتة على GitHub، والرسايل بتتخزن في Firebase (مجاني).
 
 ## الملفات
-- index.html → الموقع
-- firebase-config.js → هنا بتحط إعدادات Firebase وإيميل المالك
-- firestore.rules → قواعد الحماية (هتنسخها في Firebase)
+index.html — الموقع | firebase-config.js — إعداداتك | firestore.rules — قواعد الحماية | manifest + icon
 
-## ١) إنشاء مشروع Firebase
-1. ادخل على console.firebase.google.com بحساب جوجل.
-2. Add project ← اكتب اسم (مثلاً thankyou-site) ← Continue ← (Google Analytics تقدر تقفله) ← Create project.
+## ١) مشروع Firebase
+1. console.firebase.google.com ← Add project ← اكتب اسم ← Create project.
+2. Build ← Firestore Database ← Create database ← **Production mode** ← أقرب مكان ← Enable.
+3. Build ← Authentication ← Get started ← Sign-in method ← **Email/Password** ← فعّله ← Save.
 
-## ٢) قاعدة البيانات
-1. من القايمة: Build ← Firestore Database ← Create database.
-2. اختار **Production mode** ← اختار أقرب مكان ← Enable.
+## ٢) حساب المالك (اعمله قبل ما تنشر الموقع!)
+Authentication ← Users ← Add user:
+- Email: `kingofegypt08@gmail.com` (بالظبط كده)
+- Password: كلمة سر المالك (الأفضل جملة طويلة، مش كلمة قصيرة معروفة)
 
-## ٣) حساب المالك
-1. Build ← Authentication ← Get started.
-2. Sign-in method ← Email/Password ← فعّله ← Save.
-3. تبويب Users ← Add user.
-   - Email: أي إيميل بصيغة صحيحة (مثلاً admin@example.com). **اكتبه بالظبط، هتحتاجه تاني.**
-   - Password: كلمة سر قوية من اختيارك (٨ حروف على الأقل، الأفضل حروف وأرقام ورموز).
+بعد كده تدخل من الموقع: "عندي حساب" ← اكتب في خانة اسم المستخدم `belal` (مش الإيميل) وكلمة السر دي.
+
+## ٣) القواعد
+Firestore Database ← Rules ← امسح اللي موجود والصق محتوى firestore.rules ← Publish.
 
 ## ٤) إعدادات الموقع
-1. ⚙️ ← Project settings ← انزل لـ Your apps ← أيقونة `</>` ← اكتب اسم ← Register app.
-2. هتلاقي كود فيه firebaseConfig. انسخ القيم.
-3. افتح firebase-config.js بأي محرر نصوص (Notepad يكفي) والصق القيم مكان YOUR_...
-4. في نفس الملف غيّر ADMIN_EMAIL لإيميل المالك.
+⚙️ Project settings ← Your apps ← أيقونة `</>` ← Register app ← انسخ القيم والصقها في firebase-config.js.
 
-## ٥) قواعد الحماية
-1. Firestore Database ← تبويب Rules.
-2. امسح الموجود والصق محتوى firestore.rules.
-3. غيّر `admin@example.com` جوه الملف لإيميل المالك (نفس اللي فوق) ← Publish.
+## ٥) النشر على GitHub
+1. github.com ← New repository (Public) ← Create.
+2. "uploading an existing file" ← ارفع: index.html و firebase-config.js و manifest.webmanifest و icon.svg ← Commit.
+3. Settings ← Pages ← Deploy from a branch ← main / (root) ← Save. استنى دقيقة.
+4. رابطك: `https://USERNAME.github.io/REPO/`
+5. Firebase ← Authentication ← Settings ← Authorized domains ← Add domain ← `USERNAME.github.io`.
 
-## ٦) النشر على GitHub Pages (من غير أوامر)
-1. اعمل حساب على github.com ← New repository ← اسم (مثلاً secret-site) ← Public ← Create.
-2. اضغط "uploading an existing file" واسحب: index.html و firebase-config.js و manifest.webmanifest و icon.svg ← Commit changes.
-3. Settings ← Pages ← Source: Deploy from a branch ← Branch: main ، فولدر: / (root) ← Save.
-4. بعد دقيقة هتلاقي الرابط: https://USERNAME.github.io/secret-site/
-5. **مهم:** ارجع Firebase ← Authentication ← Settings ← Authorized domains ← Add domain ← اكتب `USERNAME.github.io`.
-
-## ٧) اختبار
-- افتح الرابط، اكتب رسالة، وانسخ اللينك وافتحه في تبويب جديد.
-- ادخل "دخول المالك" بإيميل وكلمة السر، وتأكد إن الرسالة ظاهرة.
-- اكتب كلمة سر غلط وتأكد إنها بترفض.
-
-## لو حصلت مشكلة
-- "Missing or insufficient permissions": القواعد مش متنشرة، أو إيميل المالك في القواعد مش مطابق.
-- لوحة المالك مش بتحمل الرسائل: نفس السبب اللي فوق.
-- الموقع بيقول "Firebase لسه متضبطش": firebase-config.js لسه فيه YOUR_.
-- تسجيل دخول المالك بيفشل: تأكد من الإيميل وكلمة السر في Authentication ← Users.
+## ٦) اختبار
+1. سجّل حساب جديد (مثلاً test1) ← هتلاقي لينك صفحتك.
+2. افتح اللينك في تبويب خفي وابعت رسالة.
+3. ارجع صندوقك وشوفها.
+4. اخرج وادخل بـ belal وتأكد إنك شايف كل الرسايل.
 
 ## ملاحظات
-- الرسائل بتتخزن بنص واضح، والمالك يشوفها. الصفحة بتوضح ده للمرسل.
-- مفيش حذف من الموقع. لمسح رسالة ادخل Firebase Console.
-- إعدادات firebaseConfig (apiKey) مش سرية، الحماية الحقيقية من القواعد.
-- الموقع بيحفظ البريد بس ومبيبعتش إيميل تلقائي. الإرسال بيتم باللينك (واتساب أو تطبيق البريد).
+- مفيش استرجاع كلمة سر (الحسابات باسم مستخدم من غير إيميل). حاجة لازم تحفظها.
+- المالك يقدر يقرا كل الرسايل، والمرسل بيشوف ده مكتوب قبل ما يبعت.
+- الرسايل مبتتمسحش من الموقع. الإخفاء بيخفيها من صندوق صاحبها بس، وللحذف النهائي ادخل Firebase Console.
+- أي حد يقدر يبعت رسايل، فلو حصل إزعاج فعّل Firebase App Check.
+- إعدادات firebaseConfig مش سرية، الحماية من القواعد.
