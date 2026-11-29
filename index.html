@@ -1,1 +1,283 @@
-<h1>مرحباً بكم في موقعي</h1>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#100817">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>رسالة سرية 🤍</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{overflow:hidden;font-family:'Cairo',system-ui,sans-serif;color:#fff;background:radial-gradient(circle at 15% 20%,#65204455,transparent 40%),radial-gradient(circle at 85% 80%,#61318a44,transparent 45%),linear-gradient(145deg,#100817,#1b1025,#100817)}
+#petals{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.petal{position:absolute;top:-30px;animation:fall linear infinite;opacity:0;filter:drop-shadow(0 0 8px #ff8bb455)}
+@keyframes fall{0%{transform:translateY(-30px) rotate(0) translateX(0);opacity:0}10%{opacity:.8}90%{opacity:.7}100%{transform:translateY(110vh) rotate(650deg) translateX(90px);opacity:0}}
+.screen{position:fixed;inset:0;z-index:2;overflow-y:auto;display:none;padding:max(20px,env(safe-area-inset-top)) 18px max(20px,env(safe-area-inset-bottom));scrollbar-width:none}
+.screen::-webkit-scrollbar{display:none}
+.screen.on{display:flex;animation:in .6s ease both}
+@keyframes in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.card{width:min(440px,100%);margin:auto;padding:34px 24px;text-align:center;border-radius:30px;background:#ffffff0d;border:1px solid #ffffff20;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 20px 80px #0006}
+.ico{width:72px;height:72px;margin:0 auto 18px;display:grid;place-items:center;font-size:32px;border-radius:50%;background:linear-gradient(135deg,#d95c91,#8950b5);box-shadow:0 0 35px #d95c9155;animation:pulse 2s infinite}
+@keyframes pulse{50%{transform:scale(1.08)}}
+h1{font-size:25px;margin-bottom:8px;line-height:1.5}
+.sub{color:#c9b9d0;font-size:14px;line-height:1.9;margin-bottom:22px}
+label{display:block;text-align:right;font-size:13px;color:#ffb8d2;margin:14px 4px 6px;font-weight:600}
+label small{color:#a794b0;font-weight:400}
+input,textarea{width:100%;padding:14px;border-radius:15px;outline:none;border:1px solid #ffffff25;background:#ffffff0c;color:#fff;font-family:inherit;font-size:16px;text-align:right}
+textarea{min-height:150px;resize:none;line-height:1.9}
+input:focus,textarea:focus{border-color:#d95c91;box-shadow:0 0 0 3px #d95c9130}
+::placeholder{color:#aa99b4}
+.center{text-align:center}
+.row{display:flex;gap:8px}
+.row>*{flex:1}
+.btn{display:block;width:100%;margin-top:14px;padding:14px;border:0;border-radius:15px;color:#fff;font-family:inherit;font-size:16px;font-weight:800;cursor:pointer;background:linear-gradient(120deg,#d95c91,#9956c4);box-shadow:0 8px 25px #d95c9140;transition:.2s}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:#ffffff12;box-shadow:none;border:1px solid #ffffff25;font-weight:600}
+.btn.wa{background:linear-gradient(120deg,#25a65a,#128c7e);box-shadow:none}
+.btn[disabled]{opacity:.5}
+.link{background:none;border:0;color:#ffb8d2;font-family:inherit;font-size:14px;margin-top:16px;cursor:pointer;text-decoration:underline;padding:8px}
+.pw{position:relative}
+.pw input{padding-left:92px}
+.pw button{position:absolute;left:6px;top:6px;bottom:6px;width:38px;border:0;border-radius:11px;background:#ffffff14;color:#fff;font-size:16px;cursor:pointer}
+.pw button+button{left:48px}
+.meter{height:4px;border-radius:4px;background:#ffffff18;margin-top:8px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;transition:.3s;background:#ff6b8b}
+.hint{font-size:12px;color:#a794b0;margin-top:6px;text-align:right}
+.err{color:#ff91aa;font-size:13px;margin-top:12px;min-height:20px}
+.shake{animation:sh .4s}
+@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.warn{margin-top:14px;padding:12px;border-radius:14px;background:#ffb82a18;border:1px solid #ffb82a40;font-size:12.5px;line-height:1.8;color:#ffe2a8;text-align:right}
+.warn input{margin-top:8px;font-size:14px;direction:ltr;text-align:left}
+.note{margin-top:16px;padding:12px;border-radius:14px;background:#ffffff0a;font-size:13px;line-height:1.9;color:#d9cbe0;text-align:right}
+/* intro */
+.slides{position:relative;min-height:230px;touch-action:pan-y}
+.slide{position:absolute;inset:0;opacity:0;transform:translateX(-24px);transition:.45s;pointer-events:none}
+.slide.on{opacity:1;transform:none;pointer-events:auto}
+.slide .big{font-size:56px;margin:6px 0 14px}
+.dots{display:flex;justify-content:center;gap:8px;margin:6px 0 4px}
+.dots b{width:8px;height:8px;border-radius:8px;background:#ffffff30;transition:.3s}
+.dots b.on{width:24px;background:#d95c91}
+/* read */
+.mc{width:min(750px,100%);margin:auto;padding:34px 26px;text-align:center;border-radius:30px;background:linear-gradient(145deg,#ffffff10,#ffffff05);border:1px solid #ffffff20;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 20px 90px #0005}
+.heart{font-size:35px;margin-bottom:10px;animation:hb 1.7s infinite}
+@keyframes hb{50%{transform:scale(1.18)}}
+.to{color:#ffb8d2;font-size:16px;letter-spacing:2px;margin-bottom:10px}
+.name{font-size:clamp(36px,10vw,60px);font-weight:800;background:linear-gradient(120deg,#fff,#ffc3db,#e99bff);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:20px;line-height:1.4}
+.line{width:65px;height:2px;margin:0 auto 22px;background:linear-gradient(90deg,transparent,#ff9cc5,transparent)}
+.words{font-size:clamp(16px,4.2vw,20px);line-height:2.2;color:#f6eaf2;font-weight:500}
+.words span{opacity:0;animation:w 1s ease forwards;animation-delay:var(--d)}
+@keyframes w{from{opacity:0;filter:blur(5px);transform:translateY(10px)}to{opacity:1;filter:none;transform:none}}
+.from{margin-top:24px;color:#ffb5d0;font-size:18px}
+.after{opacity:0;animation:fd 1s forwards;animation-delay:var(--end,6s)}
+@keyframes fd{to{opacity:1}}
+.toast{position:fixed;bottom:max(24px,env(safe-area-inset-bottom));left:50%;transform:translate(-50%,40px);background:#2a1838;border:1px solid #ffffff30;padding:10px 18px;border-radius:30px;font-size:14px;opacity:0;transition:.3s;z-index:9;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+:focus-visible{outline:2px solid #ffb8d2;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}.petal{display:none}}
+</style>
+</head>
+<body>
+<div id="petals"></div>
+
+<!-- 1: شرح -->
+<section class="screen" id="intro"><div class="card">
+  <div class="slides" id="slides">
+    <div class="slide on"><div class="big">💌</div><h1>رسالة سرية لحد بتحبه</h1><p class="sub">اكتب كلمة من قلبك، وهي تتقفل بكلمة سر. محدش يقدر يقراها غير اللي معاه المفتاح.</p></div>
+    <div class="slide"><div class="big">🔑</div><h1>اختار كلمة سر</h1><p class="sub">كلمة سر بتختارها انت. الرسالة بتتشفر جوه موبايلك قبل ما تطلع منه، ومفيش سيرفر بيشوفها أو بيخزنها.</p></div>
+    <div class="slide"><div class="big">🔗</div><h1>ابعت اللينك</h1><p class="sub">هيطلعلك لينك خاص. ابعته لصاحبك، وقوله كلمة السر لوحدها. هو يفتح، يكتبها، ويقرا رسالتك. وبعدها يقدر يرد عليك بنفس الطريقة 🤍</p></div>
+  </div>
+  <div class="dots" id="dots"><b class="on"></b><b></b><b></b></div>
+  <button class="btn" id="next">التالي</button>
+  <button class="link" id="skip">تخطي</button>
+</div></section>
+
+<!-- 2: كتابة -->
+<section class="screen" id="compose"><div class="card">
+  <div class="ico">✍🏻</div>
+  <h1>اكتب رسالتك السرية</h1>
+  <p class="sub">كل حاجة هنا بتتشفر على جهازك.</p>
+  <div class="row">
+    <div><label>إلى <small>(اختياري)</small></label><input id="to" maxlength="30" placeholder="اسم صاحبك" autocomplete="off"></div>
+    <div><label>من <small>(اختياري)</small></label><input id="from" maxlength="30" placeholder="اسمك" autocomplete="off"></div>
+  </div>
+  <label>الرسالة</label>
+  <textarea id="text" maxlength="3000" placeholder="اكتب اللي في قلبك..."></textarea>
+  <div class="hint" id="count">0 / 3000</div>
+  <label>كلمة السر</label>
+  <div class="pw"><input id="pw" type="password" placeholder="٤ حروف على الأقل" autocomplete="new-password"><button type="button" id="eye" aria-label="إظهار">👁</button><button type="button" id="gen" aria-label="كلمة عشوائية">🎲</button></div>
+  <div class="meter"><i id="bar"></i></div>
+  <div class="hint" id="strength">كل ما كانت أطول كانت أأمن</div>
+  <label>تلميح للكلمة <small>(اختياري، هيظهر لصاحبك من غير تشفير)</small></label>
+  <input id="hint" maxlength="60" placeholder="مثلاً: اسم أول مكان اتقابلنا فيه" autocomplete="off">
+  <div class="err" id="cerr"></div>
+  <button class="btn" id="make">اعمل اللينك 🔒</button>
+  <button class="link" id="help">شرح الفكرة</button>
+</div></section>
+
+<!-- 3: اللينك -->
+<section class="screen" id="result"><div class="card">
+  <div class="ico">✨</div>
+  <h1>رسالتك جاهزة</h1>
+  <p class="sub">ابعت اللينك لصاحبك، وابعتله كلمة السر <b>في رسالة منفصلة</b>.</p>
+  <textarea id="url" readonly style="min-height:96px;direction:ltr;text-align:left;font-size:12px;line-height:1.5"></textarea>
+  <div class="warn" id="filewarn" hidden>انت فاتح الملف من الموبايل مباشرة، فاللينك مش هيشتغل عند صاحبك. ارفع الموقع على استضافة (شوف ملف README)، واكتب هنا عنوانه:<input id="base" placeholder="https://example.com/index.html"></div>
+  <button class="btn" id="copy">نسخ اللينك 📋</button>
+  <button class="btn wa" id="wa">إرسال على واتساب</button>
+  <button class="btn ghost" id="share">مشاركة…</button>
+  <div class="note">🔐 كلمة السر متتبعتش مع اللينك. لو اتبعتوا مع بعض يبقى أي حد يشوفهم يقدر يقرا الرسالة.</div>
+  <button class="link" id="again">اكتب رسالة جديدة</button>
+</div></section>
+
+<!-- 4: فتح -->
+<section class="screen" id="unlock"><div class="card">
+  <div class="ico">🔒</div>
+  <h1>مكان خاص 🤍</h1>
+  <p class="sub">في رسالة صغيرة مستنياك... بس ليها مفتاح ✨</p>
+  <div class="note" id="hintbox" hidden style="margin:0 0 14px"></div>
+  <input id="upw" type="password" placeholder="اكتب كلمة السر" autocomplete="off" style="text-align:center">
+  <div class="err" id="uerr"></div>
+  <button class="btn" id="open">افتح رسالتك 🤍</button>
+  <button class="link" id="mine">أنا عايز أبعت رسالة</button>
+</div></section>
+
+<!-- 5: قراءة -->
+<section class="screen" id="read"><div class="mc">
+  <div class="heart">🤍</div>
+  <div class="to">رسالة صغيرة ليك</div>
+  <h2 class="name" id="rname"></h2>
+  <div class="line"></div>
+  <div class="words" id="words"></div>
+  <div class="from after" id="rfrom"></div>
+  <div class="after" id="acts"><button class="btn" id="reply">اكتب رد 💌</button><button class="link" id="fresh">رسالة جديدة لحد تاني</button></div>
+</div></section>
+
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),enc=new TextEncoder(),dec=new TextDecoder();
+const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));document.getElementById(id).scrollTop=0}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)}
+function shake(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}
+
+/* ---------- التشفير: PBKDF2 + AES-GCM ---------- */
+const b64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const unb64=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return Uint8Array.from(atob(s),c=>c.charCodeAt(0))};
+const norm=p=>p.trim().toLowerCase();
+async function keyFrom(pw,salt){const k=await crypto.subtle.importKey('raw',enc.encode(norm(pw)),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:250000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function pipe(data,stream){return new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(stream)).arrayBuffer())}
+async function seal(obj,pw){
+  let raw=enc.encode(JSON.stringify(obj)),flag=0;
+  if(window.CompressionStream){try{raw=await pipe(raw,new CompressionStream('deflate-raw'));flag=1}catch(e){raw=enc.encode(JSON.stringify(obj))}}
+  const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+  const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await keyFrom(pw,salt),raw));
+  const out=new Uint8Array(29+ct.length);out[0]=flag;out.set(salt,1);out.set(iv,17);out.set(ct,29);return b64(out);
+}
+async function unseal(s,pw){
+  const d=unb64(s);
+  let raw=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(17,29)},await keyFrom(pw,d.slice(1,17)),d.slice(29)));
+  if(d[0]===1)raw=await pipe(raw,new DecompressionStream('deflate-raw'));
+  return JSON.parse(dec.decode(raw));
+}
+
+/* ---------- شرح ---------- */
+let si=0;const slides=[...document.querySelectorAll('.slide')],dots=[...document.querySelectorAll('#dots b')];
+function goSlide(n){si=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,i)=>s.classList.toggle('on',i===si));dots.forEach((d,i)=>d.classList.toggle('on',i===si));$('#next').textContent=si===slides.length-1?'يلا نبدأ 🤍':'التالي'}
+function endIntro(){store.set('seen','1');show('compose')}
+$('#next').onclick=()=>si===slides.length-1?endIntro():goSlide(si+1);
+$('#skip').onclick=endIntro;
+$('#help').onclick=()=>{goSlide(0);show('intro')};
+let tx=0;$('#slides').addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+$('#slides').addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>45)goSlide(si+(d>0?1:-1))});
+
+/* ---------- كتابة الرسالة ---------- */
+$('#text').oninput=e=>$('#count').textContent=e.target.value.length+' / 3000';
+$('#eye').onclick=()=>{const p=$('#pw');p.type=p.type==='password'?'text':'password'};
+$('#gen').onclick=()=>{const c='abcdefghjkmnpqrstuvwxyz23456789',a=crypto.getRandomValues(new Uint8Array(8));$('#pw').value=[...a].map(x=>c[x%c.length]).join('');$('#pw').type='text';meter();toast('اكتب الكلمة دي عندك وابعتها لصاحبك')};
+function meter(){const v=$('#pw').value,n=v.length,s=Math.min(4,(n>=4)+(n>=7)+(n>=10)+(/\d/.test(v)&&/[a-z\u0600-\u06ff]/i.test(v)));
+  $('#bar').style.width=(s*25)+'%';$('#bar').style.background=['#ff6b8b','#ff6b8b','#ffb82a','#9be15d','#4cd964'][s];
+  $('#strength').textContent=!n?'كل ما كانت أطول كانت أأمن':['ضعيفة جدًا','ضعيفة','كويسة','قوية','قوية جدًا'][s]}
+$('#pw').oninput=meter;
+
+function baseUrl(){
+  if(location.protocol==='file:'){const b=($('#base').value||store.get('base')||'').trim();return b.split('#')[0]}
+  return location.href.split('#')[0].split('?')[0];
+}
+let lastUrl='';
+async function buildUrl(){
+  const b=baseUrl();if(!b)return null;
+  const text=$('#text').value.trim(),pw=$('#pw').value;
+  const m=await seal({t:text,to:$('#to').value.trim(),from:$('#from').value.trim()},pw);
+  const h=$('#hint').value.trim();
+  return b+'#m='+m+(h?'&h='+encodeURIComponent(h):'');
+}
+$('#make').onclick=async()=>{
+  const err=$('#cerr');err.textContent='';
+  if(!window.crypto||!crypto.subtle){err.textContent='المتصفح ده مش بيدعم التشفير. افتح الموقع من رابط https.';return}
+  if(!$('#text').value.trim()){err.textContent='اكتب الرسالة الأول 🙂';$('#text').focus();return}
+  if($('#pw').value.trim().length<4){err.textContent='كلمة السر لازم تكون ٤ حروف على الأقل';$('#pw').focus();return}
+  const fw=location.protocol==='file:';$('#filewarn').hidden=!fw;
+  if(fw){$('#base').value=store.get('base')||'';if(!$('#base').value){$('#make').disabled=true;await prep(true);return}}
+  await prep(false);
+};
+async function prep(needBase){
+  $('#make').disabled=false;
+  if(needBase){show('result');$('#url').value='';return}
+  $('#make').textContent='بنقفل الرسالة...';
+  try{lastUrl=await buildUrl();$('#url').value=lastUrl;show('result')}catch(e){$('#cerr').textContent='حصلت مشكلة، جرب تاني'}
+  $('#make').textContent='اعمل اللينك 🔒';
+}
+$('#base').onchange=async()=>{store.set('base',$('#base').value.trim());if($('#base').value.trim()){$('#url').value='...';lastUrl=await buildUrl();$('#url').value=lastUrl}};
+const shareText=()=>'وصلتك رسالة سرية 🤍 افتحها من هنا:\n'+lastUrl+'\n(كلمة السر هبعتهالك لوحدها)';
+$('#copy').onclick=async()=>{if(!lastUrl)return toast('اكتب عنوان الموقع الأول');try{await navigator.clipboard.writeText(lastUrl)}catch(e){$('#url').select();document.execCommand('copy')}toast('تم نسخ اللينك ✓')};
+$('#wa').onclick=()=>lastUrl?window.open('https://wa.me/?text='+encodeURIComponent(shareText()),'_blank'):toast('اكتب عنوان الموقع الأول');
+$('#share').onclick=async()=>{if(!lastUrl)return toast('اكتب عنوان الموقع الأول');if(navigator.share){try{await navigator.share({text:shareText()})}catch(e){}}else $('#copy').click()};
+$('#again').onclick=()=>{['text','pw','hint'].forEach(i=>$('#'+i).value='');$('#count').textContent='0 / 3000';meter();lastUrl='';$('#url').value='';show('compose')};
+
+/* ---------- فتح الرسالة ---------- */
+function params(){return new URLSearchParams(location.hash.slice(1))}
+function route(){
+  const p=params();
+  if(p.get('m')){const h=p.get('h');$('#hintbox').hidden=!h;if(h)$('#hintbox').textContent='💡 تلميح: '+h;$('#upw').value='';$('#uerr').textContent='';show('unlock');setTimeout(()=>$('#upw').focus(),400)}
+  else show(store.get('seen')?'compose':'intro');
+}
+addEventListener('hashchange',route);
+let from='';
+async function doOpen(){
+  const pw=$('#upw').value;if(!pw.trim())return;
+  $('#open').disabled=true;$('#open').textContent='بنفتح...';
+  try{
+    const o=await unseal(params().get('m'),pw);
+    from=o.from||'';words(o);show('read');petals();
+  }catch(e){$('#uerr').textContent='الكلمة مش صح، جرّب تاني 🙈';$('#upw').value='';shake($('#unlock .card'));$('#upw').focus()}
+  $('#open').disabled=false;$('#open').textContent='افتح رسالتك 🤍';
+}
+$('#open').onclick=doOpen;
+$('#upw').addEventListener('keydown',e=>{if(e.key==='Enter')doOpen()});
+$('#mine').onclick=()=>{history.replaceState(null,'',location.pathname+location.search);show(store.get('seen')?'compose':'intro')};
+
+function words(o){
+  $('#rname').textContent=o.to||'يا غالي';
+  $('#rfrom').textContent=o.from?'— '+o.from+' 🌸':'🌸';
+  const c=$('#words');c.innerHTML='';let d=1;
+  o.t.split(/\n{2,}/).forEach((para,i,a)=>{
+    para.split(/\s+/).forEach(w=>{const s=document.createElement('span');s.textContent=w+' ';s.style.setProperty('--d',d+'s');c.appendChild(s);d+=.14});
+    if(i<a.length-1){c.append(document.createElement('br'),document.createElement('br'));d+=.4}
+  });
+  const end=(d+1)+'s';$('#rfrom').style.setProperty('--end',end);$('#acts').style.setProperty('--end',(d+1.6)+'s');
+}
+$('#reply').onclick=()=>{history.replaceState(null,'',location.pathname+location.search);$('#to').value=from;$('#from').value='';$('#again').click()};
+$('#fresh').onclick=()=>{history.replaceState(null,'',location.pathname+location.search);$('#to').value='';$('#again').click()};
+
+function petals(){
+  const a=$('#petals');if(a.children.length)return;const f=['🌸','🌷','💗','✿'];
+  for(let i=0;i<24;i++){const p=document.createElement('span');p.className='petal';p.textContent=f[i%4];p.style.left=Math.random()*100+'%';p.style.fontSize=(12+Math.random()*17)+'px';p.style.animationDuration=(7+Math.random()*10)+'s';p.style.animationDelay=(Math.random()*12)+'s';a.appendChild(p)}
+}
+petals();route();
+</script>
+</body>
+</html>
