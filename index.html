@@ -1,8 +1,13 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><meta charset="UTF-8">
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#100817"><title>همسة 🤍</title>
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
+<meta name="theme-color" content="#100817">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>رسالة سرية 🤍</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -74,199 +79,205 @@ input:focus,textarea:focus{border-color:#d95c91;box-shadow:0 0 0 3px #d95c9130}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 :focus-visible{outline:2px solid #ffb8d2;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}.petal{display:none}}
-
-.themes{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:6px}
-.theme{padding:12px;border-radius:14px;border:1px solid #ffffff20;background:#ffffff08;color:#fff;font-family:inherit;font-size:14px;cursor:pointer}
-.theme.on{background:linear-gradient(120deg,#d95c91,#9956c4);border-color:transparent}
-.subject{font-size:16px;color:#ffb8d2;margin-bottom:18px;font-weight:600}
-.steps{text-align:right;margin:0 0 6px;padding:0;list-style:none;font-size:14px;line-height:2;color:#e6d8ec}
-#adminp.on{display:block;padding:20px}.aw{max-width:900px;margin:0 auto}
-.ah{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:12px}.ah h1{margin:0;font-size:22px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
-.stat{background:#ffffff0d;border:1px solid #ffffff20;border-radius:16px;padding:14px;text-align:center}.stat b{display:block;font-size:24px;color:#ffb8d2}.stat span{font-size:12px;color:#a794b0}
-.mcard{background:#ffffff0a;border:1px solid #ffffff20;border-radius:18px;padding:16px;margin-bottom:10px;cursor:pointer}
-.mto{font-weight:700;color:#ffb8d2;word-break:break-all}.mmeta{font-size:12px;color:#a794b0;margin-top:4px}
-.mbody{font-size:13px;line-height:1.9;color:#d9cbe0;margin-top:10px;white-space:pre-wrap;word-break:break-word;max-height:48px;overflow:hidden}
-.mcard.open .mbody{max-height:3000px}.mcard .btn{display:none;padding:8px;font-size:13px}.mcard.open .btn{display:block}
-
-#inbox.on{display:block;padding:20px}
-.inb .mbody{max-height:none;font-size:15px;color:#f6eaf2}.inb .btn{display:block;padding:8px;font-size:13px}.inb .mcard{cursor:default}
-.lnk{direction:ltr;text-align:left;font-size:13px;word-break:break-all;background:#ffffff0c;border:1px solid #ffffff25;border-radius:14px;padding:12px;margin:10px 0}
-.new{color:#ffb8d2;font-size:12px;font-weight:700}
-</style></head><body>
+</style>
+</head>
+<body>
 <div id="petals"></div>
 
-<section class="screen on" id="landing"><div class="card">
- <div class="ico">🤍</div><h1>همسة</h1>
- <p class="sub">اعمل صفحتك، وابعت لينكها لأصحابك، وهما يبعتولك رسايل مجهولة بكل صراحة.</p>
- <ul class="steps"><li>🔗 اختار اسم مستخدم واعمل صفحتك</li><li>📲 شارك اللينك على واتساب وإنستجرام</li><li>💌 اقرا اللي اتبعتلك في صندوقك الخاص</li></ul>
- <button class="btn" id="b-reg">اعمل صفحتي</button>
- <button class="btn ghost" id="b-log">عندي حساب</button>
- <label>عايز تبعت همسة لحد؟</label>
- <div class="row"><input id="f-u" dir="ltr" placeholder="اسم المستخدم" autocomplete="off"><button class="btn" id="b-find" style="margin:0;flex:0 0 90px">افتح</button></div>
- <div class="err" id="f-err"></div>
+<!-- 1: شرح -->
+<section class="screen" id="intro"><div class="card">
+  <div class="slides" id="slides">
+    <div class="slide on"><div class="big">💌</div><h1>رسالة سرية لحد بتحبه</h1><p class="sub">اكتب كلمة من قلبك، وهي تتقفل بكلمة سر. محدش يقدر يقراها غير اللي معاه المفتاح.</p></div>
+    <div class="slide"><div class="big">🔑</div><h1>اختار كلمة سر</h1><p class="sub">كلمة سر بتختارها انت. الرسالة بتتشفر جوه موبايلك قبل ما تطلع منه، ومفيش سيرفر بيشوفها أو بيخزنها.</p></div>
+    <div class="slide"><div class="big">🔗</div><h1>ابعت اللينك</h1><p class="sub">هيطلعلك لينك خاص. ابعته لصاحبك، وقوله كلمة السر لوحدها. هو يفتح، يكتبها، ويقرا رسالتك. وبعدها يقدر يرد عليك بنفس الطريقة 🤍</p></div>
+  </div>
+  <div class="dots" id="dots"><b class="on"></b><b></b><b></b></div>
+  <button class="btn" id="next">التالي</button>
+  <button class="link" id="skip">تخطي</button>
 </div></section>
 
-<section class="screen" id="auth"><div class="card">
- <div class="ico">🔑</div><h1 id="au-title"></h1>
- <label>اسم المستخدم <small>(إنجليزي أو أرقام أو _)</small></label><input id="au" dir="ltr" maxlength="20" autocomplete="username">
- <div id="au-name"><label>الاسم اللي هيظهر <small>(اختياري)</small></label><input id="an" maxlength="30"></div>
- <label>كلمة السر <small>(٦ حروف على الأقل)</small></label><input id="ap" type="password" dir="ltr" autocomplete="current-password">
- <div class="err" id="au-err"></div>
- <button class="btn" id="b-auth"></button>
- <button class="link" id="b-swap"></button><button class="link" id="b-back">رجوع</button>
+<!-- 2: كتابة -->
+<section class="screen" id="compose"><div class="card">
+  <div class="ico">✍🏻</div>
+  <h1>اكتب رسالتك السرية</h1>
+  <p class="sub">كل حاجة هنا بتتشفر على جهازك.</p>
+  <div class="row">
+    <div><label>إلى <small>(اختياري)</small></label><input id="to" maxlength="30" placeholder="اسم صاحبك" autocomplete="off"></div>
+    <div><label>من <small>(اختياري)</small></label><input id="from" maxlength="30" placeholder="اسمك" autocomplete="off"></div>
+  </div>
+  <label>الرسالة</label>
+  <textarea id="text" maxlength="3000" placeholder="اكتب اللي في قلبك..."></textarea>
+  <div class="hint" id="count">0 / 3000</div>
+  <label>كلمة السر</label>
+  <div class="pw"><input id="pw" type="password" placeholder="٤ حروف على الأقل" autocomplete="new-password"><button type="button" id="eye" aria-label="إظهار">👁</button><button type="button" id="gen" aria-label="كلمة عشوائية">🎲</button></div>
+  <div class="meter"><i id="bar"></i></div>
+  <div class="hint" id="strength">كل ما كانت أطول كانت أأمن</div>
+  <label>تلميح للكلمة <small>(اختياري، هيظهر لصاحبك من غير تشفير)</small></label>
+  <input id="hint" maxlength="60" placeholder="مثلاً: اسم أول مكان اتقابلنا فيه" autocomplete="off">
+  <div class="err" id="cerr"></div>
+  <button class="btn" id="make">اعمل اللينك 🔒</button>
+  <button class="link" id="help">شرح الفكرة</button>
 </div></section>
 
-<section class="screen" id="prof"><div class="card">
- <div class="ico">💌</div><h1 id="p-title"></h1>
- <div id="p-form"><p class="sub">ابعتله رسالة مجهولة، ومحدش هيعرف إنك انت.</p>
-  <textarea id="p-body" maxlength="1000" placeholder="اكتب بصراحة..."></textarea><div class="hint" id="p-count">0 / 1000</div>
-  <div class="note">🕶 رسالتك مفيهاش أي بيانات عنك. لكن صاحب الموقع يقدر يطلع على الرسايل.</div>
-  <div class="err" id="p-err"></div><button class="btn" id="b-psend">ابعت الهمسة 🤍</button></div>
- <div id="p-done" hidden><p class="sub">وصلت ✨ تحب تبعت تاني؟</p>
-  <button class="btn ghost" id="b-again">ابعت رسالة تانية</button><button class="btn" id="b-mine">اعمل صفحتك انت كمان</button></div>
- <button class="link" id="b-pnav"></button>
+<!-- 3: اللينك -->
+<section class="screen" id="result"><div class="card">
+  <div class="ico">✨</div>
+  <h1>رسالتك جاهزة</h1>
+  <p class="sub">ابعت اللينك لصاحبك، وابعتله كلمة السر <b>في رسالة منفصلة</b>.</p>
+  <textarea id="url" readonly style="min-height:96px;direction:ltr;text-align:left;font-size:12px;line-height:1.5"></textarea>
+  <div class="warn" id="filewarn" hidden>انت فاتح الملف من الموبايل مباشرة، فاللينك مش هيشتغل عند صاحبك. ارفع الموقع على استضافة (شوف ملف README)، واكتب هنا عنوانه:<input id="base" placeholder="https://example.com/index.html"></div>
+  <button class="btn" id="copy">نسخ اللينك 📋</button>
+  <button class="btn wa" id="wa">إرسال على واتساب</button>
+  <button class="btn ghost" id="share">مشاركة…</button>
+  <div class="note">🔐 كلمة السر متتبعتش مع اللينك. لو اتبعتوا مع بعض يبقى أي حد يشوفهم يقدر يقرا الرسالة.</div>
+  <button class="link" id="again">اكتب رسالة جديدة</button>
 </div></section>
 
-<section class="screen" id="inbox"><div class="aw inb">
- <div class="ah"><h1 id="i-title"></h1><button class="btn ghost" id="b-out" style="width:auto;margin:0;padding:8px 16px;font-size:14px">خروج</button></div>
- <div class="card" style="padding:18px"><div class="sub" style="margin:0">لينك صفحتك، ابعته لأصحابك:</div><div class="lnk" id="i-link"></div>
-  <div class="row"><button class="btn" id="b-copy" style="margin:0">نسخ</button><button class="btn wa" id="b-wa" style="margin:0">واتساب</button><button class="btn ghost" id="b-share" style="margin:0">مشاركة</button></div></div>
- <div class="stats" id="i-stats"></div><div id="i-list"></div>
+<!-- 4: فتح -->
+<section class="screen" id="unlock"><div class="card">
+  <div class="ico">🔒</div>
+  <h1>مكان خاص 🤍</h1>
+  <p class="sub">في رسالة صغيرة مستنياك... بس ليها مفتاح ✨</p>
+  <div class="note" id="hintbox" hidden style="margin:0 0 14px"></div>
+  <input id="upw" type="password" placeholder="اكتب كلمة السر" autocomplete="off" style="text-align:center">
+  <div class="err" id="uerr"></div>
+  <button class="btn" id="open">افتح رسالتك 🤍</button>
+  <button class="link" id="mine">أنا عايز أبعت رسالة</button>
 </div></section>
 
-<section class="screen" id="adminp"><div class="aw inb">
- <div class="ah"><h1>👑 لوحة المالك</h1><button class="btn ghost" id="b-aout" style="width:auto;margin:0;padding:8px 16px;font-size:14px">خروج</button></div>
- <input id="a-filter" placeholder="🔍 ابحث باسم المستخدم أو نص الرسالة">
- <div class="stats" id="a-stats"></div><div id="a-list"></div>
+<!-- 5: قراءة -->
+<section class="screen" id="read"><div class="mc">
+  <div class="heart">🤍</div>
+  <div class="to">رسالة صغيرة ليك</div>
+  <h2 class="name" id="rname"></h2>
+  <div class="line"></div>
+  <div class="words" id="words"></div>
+  <div class="from after" id="rfrom"></div>
+  <div class="after" id="acts"><button class="btn" id="reply">اكتب رد 💌</button><button class="link" id="fresh">رسالة جديدة لحد تاني</button></div>
 </div></section>
+
 <div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),enc=new TextEncoder(),dec=new TextDecoder();
+const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));document.getElementById(id).scrollTop=0}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)}
+function shake(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}
 
-<script type="module">
-import {firebaseConfig} from './firebase-config.js';
-import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
-import {getFirestore,doc,setDoc,getDoc,getDocs,addDoc,updateDoc,collection,query,where,orderBy,serverTimestamp} from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
-import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
-const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
-if(firebaseConfig.apiKey.startsWith('YOUR_')){document.body.innerHTML='<div style="padding:40px;text-align:center;color:#fff;line-height:2"><h1>⚠️ Firebase لسه متضبطش</h1><p>افتح ملف firebase-config.js وحط إعداداتك فيه.</p></div>';throw new Error('config')}
-const app=initializeApp(firebaseConfig),db=getFirestore(app),auth=getAuth(app);
-const DOM='@sarhni.app',ADMIN='kingofegypt08@gmail.com';
-const show=id=>{$$('.screen').forEach(s=>s.classList.toggle('on',s.id===id));$('#'+id).scrollTop=0};
-const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2300)};
-const esc=s=>(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ms=t=>t&&t.toMillis?t.toMillis():0;
-const fmt=t=>t&&t.toDate?t.toDate().toLocaleString('ar-EG',{year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}):'—';
-const uOK=u=>/^[a-z0-9_]{3,20}$/.test(u);
-const base=()=>location.href.split('#')[0].split('?')[0];
-const home=()=>{history.replaceState(null,'',base());route()};
-const copy=async t=>{try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}toast('تم النسخ ✓')};
-(function(){const b=$('#petals'),e=['🤍','🌸','✨','💗'];for(let i=0;i<20;i++){const p=document.createElement('span');p.className='petal';p.textContent=e[i%4];p.style.left=Math.random()*100+'%';p.style.fontSize=12+Math.random()*16+'px';p.style.animationDuration=8+Math.random()*10+'s';p.style.animationDelay=Math.random()*10+'s';b.appendChild(p)}})();
+/* ---------- التشفير: PBKDF2 + AES-GCM ---------- */
+const b64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const unb64=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return Uint8Array.from(atob(s),c=>c.charCodeAt(0))};
+const norm=p=>p.trim().toLowerCase();
+async function keyFrom(pw,salt){const k=await crypto.subtle.importKey('raw',enc.encode(norm(pw)),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:250000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function pipe(data,stream){return new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(stream)).arrayBuffer())}
+async function seal(obj,pw){
+  let raw=enc.encode(JSON.stringify(obj)),flag=0;
+  if(window.CompressionStream){try{raw=await pipe(raw,new CompressionStream('deflate-raw'));flag=1}catch(e){raw=enc.encode(JSON.stringify(obj))}}
+  const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+  const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await keyFrom(pw,salt),raw));
+  const out=new Uint8Array(29+ct.length);out[0]=flag;out.set(salt,1);out.set(iv,17);out.set(ct,29);return b64(out);
+}
+async function unseal(s,pw){
+  const d=unb64(s);
+  let raw=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(17,29)},await keyFrom(pw,d.slice(1,17)),d.slice(29)));
+  if(d[0]===1)raw=await pipe(raw,new DecompressionStream('deflate-raw'));
+  return JSON.parse(dec.decode(raw));
+}
 
-let me=null,admin=false,busy=false,profUser=null;
-onAuthStateChanged(auth,async u=>{
-  if(busy)return;me=null;admin=false;
-  if(u){
-    if(u.email===ADMIN)admin=true;
-    else{const un=(u.email||'').split('@')[0];let name=un;try{const s=await getDoc(doc(db,'usernames',un));if(s.exists())name=s.data().displayName||un}catch(e){}me={uid:u.uid,username:un,name}}
-  }
-  route();
-});
-addEventListener('hashchange',route);
+/* ---------- شرح ---------- */
+let si=0;const slides=[...document.querySelectorAll('.slide')],dots=[...document.querySelectorAll('#dots b')];
+function goSlide(n){si=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,i)=>s.classList.toggle('on',i===si));dots.forEach((d,i)=>d.classList.toggle('on',i===si));$('#next').textContent=si===slides.length-1?'يلا نبدأ 🤍':'التالي'}
+function endIntro(){store.set('seen','1');show('compose')}
+$('#next').onclick=()=>si===slides.length-1?endIntro():goSlide(si+1);
+$('#skip').onclick=endIntro;
+$('#help').onclick=()=>{goSlide(0);show('intro')};
+let tx=0;$('#slides').addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+$('#slides').addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>45)goSlide(si+(d>0?1:-1))});
+
+/* ---------- كتابة الرسالة ---------- */
+$('#text').oninput=e=>$('#count').textContent=e.target.value.length+' / 3000';
+$('#eye').onclick=()=>{const p=$('#pw');p.type=p.type==='password'?'text':'password'};
+$('#gen').onclick=()=>{const c='abcdefghjkmnpqrstuvwxyz23456789',a=crypto.getRandomValues(new Uint8Array(8));$('#pw').value=[...a].map(x=>c[x%c.length]).join('');$('#pw').type='text';meter();toast('اكتب الكلمة دي عندك وابعتها لصاحبك')};
+function meter(){const v=$('#pw').value,n=v.length,s=Math.min(4,(n>=4)+(n>=7)+(n>=10)+(/\d/.test(v)&&/[a-z\u0600-\u06ff]/i.test(v)));
+  $('#bar').style.width=(s*25)+'%';$('#bar').style.background=['#ff6b8b','#ff6b8b','#ffb82a','#9be15d','#4cd964'][s];
+  $('#strength').textContent=!n?'كل ما كانت أطول كانت أأمن':['ضعيفة جدًا','ضعيفة','كويسة','قوية','قوية جدًا'][s]}
+$('#pw').oninput=meter;
+
+function baseUrl(){
+  if(location.protocol==='file:'){const b=($('#base').value||store.get('base')||'').trim();return b.split('#')[0]}
+  return location.href.split('#')[0].split('?')[0];
+}
+let lastUrl='';
+async function buildUrl(){
+  const b=baseUrl();if(!b)return null;
+  const text=$('#text').value.trim(),pw=$('#pw').value;
+  const m=await seal({t:text,to:$('#to').value.trim(),from:$('#from').value.trim()},pw);
+  const h=$('#hint').value.trim();
+  return b+'#m='+m+(h?'&h='+encodeURIComponent(h):'');
+}
+$('#make').onclick=async()=>{
+  const err=$('#cerr');err.textContent='';
+  if(!window.crypto||!crypto.subtle){err.textContent='المتصفح ده مش بيدعم التشفير. افتح الموقع من رابط https.';return}
+  if(!$('#text').value.trim()){err.textContent='اكتب الرسالة الأول 🙂';$('#text').focus();return}
+  if($('#pw').value.trim().length<4){err.textContent='كلمة السر لازم تكون ٤ حروف على الأقل';$('#pw').focus();return}
+  const fw=location.protocol==='file:';$('#filewarn').hidden=!fw;
+  if(fw){$('#base').value=store.get('base')||'';if(!$('#base').value){$('#make').disabled=true;await prep(true);return}}
+  await prep(false);
+};
+async function prep(needBase){
+  $('#make').disabled=false;
+  if(needBase){show('result');$('#url').value='';return}
+  $('#make').textContent='بنقفل الرسالة...';
+  try{lastUrl=await buildUrl();$('#url').value=lastUrl;show('result')}catch(e){$('#cerr').textContent='حصلت مشكلة، جرب تاني'}
+  $('#make').textContent='اعمل اللينك 🔒';
+}
+$('#base').onchange=async()=>{store.set('base',$('#base').value.trim());if($('#base').value.trim()){$('#url').value='...';lastUrl=await buildUrl();$('#url').value=lastUrl}};
+const shareText=()=>'وصلتك رسالة سرية 🤍 افتحها من هنا:\n'+lastUrl+'\n(كلمة السر هبعتهالك لوحدها)';
+$('#copy').onclick=async()=>{if(!lastUrl)return toast('اكتب عنوان الموقع الأول');try{await navigator.clipboard.writeText(lastUrl)}catch(e){$('#url').select();document.execCommand('copy')}toast('تم نسخ اللينك ✓')};
+$('#wa').onclick=()=>lastUrl?window.open('https://wa.me/?text='+encodeURIComponent(shareText()),'_blank'):toast('اكتب عنوان الموقع الأول');
+$('#share').onclick=async()=>{if(!lastUrl)return toast('اكتب عنوان الموقع الأول');if(navigator.share){try{await navigator.share({text:shareText()})}catch(e){}}else $('#copy').click()};
+$('#again').onclick=()=>{['text','pw','hint'].forEach(i=>$('#'+i).value='');$('#count').textContent='0 / 3000';meter();lastUrl='';$('#url').value='';show('compose')};
+
+/* ---------- فتح الرسالة ---------- */
+function params(){return new URLSearchParams(location.hash.slice(1))}
 function route(){
-  const u=new URLSearchParams(location.hash.slice(1)).get('u');
-  if(u)return openProfile(u.toLowerCase());
-  if(admin)return showAdmin();
-  if(me)return showInbox();
-  show('landing');
+  const p=params();
+  if(p.get('m')){const h=p.get('h');$('#hintbox').hidden=!h;if(h)$('#hintbox').textContent='💡 تلميح: '+h;$('#upw').value='';$('#uerr').textContent='';show('unlock');setTimeout(()=>$('#upw').focus(),400)}
+  else show(store.get('seen')?'compose':'intro');
 }
-
-/* ---- landing ---- */
-$('#b-find').onclick=()=>{const u=$('#f-u').value.trim().toLowerCase().replace('@','');if(!uOK(u)){$('#f-err').textContent='اكتب اسم مستخدم صحيح';return}location.hash='u='+u};
-$('#f-u').addEventListener('keydown',e=>{if(e.key==='Enter')$('#b-find').click()});
-
-/* ---- auth ---- */
-let mode='login';
-function openAuth(m){mode=m;const r=m==='reg';$('#au-title').textContent=r?'اعمل صفحتك':'دخول';$('#au-name').hidden=!r;$('#b-auth').textContent=r?'سجّل':'ادخل';$('#b-swap').textContent=r?'عندي حساب':'معنديش حساب، اعمل واحد';$('#ap').autocomplete=r?'new-password':'current-password';$('#au-err').textContent='';show('auth')}
-$('#b-reg').onclick=()=>openAuth('reg');$('#b-log').onclick=()=>openAuth('login');
-$('#b-swap').onclick=()=>openAuth(mode==='reg'?'login':'reg');$('#b-back').onclick=home;
-$('#ap').addEventListener('keydown',e=>{if(e.key==='Enter')$('#b-auth').click()});
-$('#b-auth').onclick=async()=>{
-  const u=$('#au').value.trim().toLowerCase(),p=$('#ap').value,err=$('#au-err');err.textContent='';
-  if(!uOK(u)){err.textContent='اسم المستخدم: ٣ لـ ٢٠ حرف إنجليزي أو أرقام أو _';return}
-  if(p.length<6){err.textContent='كلمة السر لازم ٦ حروف على الأقل';return}
-  $('#b-auth').disabled=true;
+addEventListener('hashchange',route);
+let from='';
+async function doOpen(){
+  const pw=$('#upw').value;if(!pw.trim())return;
+  $('#open').disabled=true;$('#open').textContent='بنفتح...';
   try{
-    if(mode==='reg'){
-      if(u==='admin'||u==='belal'){err.textContent='الاسم ده محجوز';return}
-      busy=true;const c=await createUserWithEmailAndPassword(auth,u+DOM,p),name=$('#an').value.trim();
-      try{await setDoc(doc(db,'usernames',u),{uid:c.user.uid,displayName:name,createdAt:serverTimestamp()})}
-      catch(e){await c.user.delete();throw e}
-      me={uid:c.user.uid,username:u,name:name||u};busy=false;location.hash.includes('u=')?route():home();
-    }else await signInWithEmailAndPassword(auth,u==='belal'?ADMIN:u+DOM,p);
-  }catch(e){busy=false;console.error(e);err.textContent=e.code==='auth/email-already-in-use'?'اسم المستخدم ده متاخد':e.code==='auth/network-request-failed'?'مشكلة في النت':mode==='reg'?'حصل خطأ، جرب اسم تاني':'اسم المستخدم أو كلمة السر غلط'}
-  $('#b-auth').disabled=false;
-};
-const out=async()=>{await signOut(auth);history.replaceState(null,'',base())};
-$('#b-out').onclick=$('#b-aout').onclick=out;
+    const o=await unseal(params().get('m'),pw);
+    from=o.from||'';words(o);show('read');petals();
+  }catch(e){$('#uerr').textContent='الكلمة مش صح، جرّب تاني 🙈';$('#upw').value='';shake($('#unlock .card'));$('#upw').focus()}
+  $('#open').disabled=false;$('#open').textContent='افتح رسالتك 🤍';
+}
+$('#open').onclick=doOpen;
+$('#upw').addEventListener('keydown',e=>{if(e.key==='Enter')doOpen()});
+$('#mine').onclick=()=>{history.replaceState(null,'',location.pathname+location.search);show(store.get('seen')?'compose':'intro')};
 
-/* ---- public profile ---- */
-async function openProfile(u){
-  show('prof');profUser=null;$('#p-form').hidden=false;$('#p-done').hidden=true;$('#p-err').textContent='';$('#p-body').value='';$('#p-count').textContent='0 / 1000';
-  $('#b-pnav').textContent=me||admin?'صندوقي':'الصفحة الرئيسية';$('#p-title').textContent='...';
-  try{
-    const s=await getDoc(doc(db,'usernames',u));
-    if(!s.exists()){$('#p-title').textContent='الصفحة مش موجودة 😕';$('#p-form').hidden=true;return}
-    profUser={user:u,uid:s.data().uid};$('#p-title').textContent='همسة لـ '+(s.data().displayName||'@'+u);
-  }catch(e){$('#p-title').textContent='حصل خطأ في التحميل';$('#p-form').hidden=true}
+function words(o){
+  $('#rname').textContent=o.to||'يا غالي';
+  $('#rfrom').textContent=o.from?'— '+o.from+' 🌸':'🌸';
+  const c=$('#words');c.innerHTML='';let d=1;
+  o.t.split(/\n{2,}/).forEach((para,i,a)=>{
+    para.split(/\s+/).forEach(w=>{const s=document.createElement('span');s.textContent=w+' ';s.style.setProperty('--d',d+'s');c.appendChild(s);d+=.14});
+    if(i<a.length-1){c.append(document.createElement('br'),document.createElement('br'));d+=.4}
+  });
+  const end=(d+1)+'s';$('#rfrom').style.setProperty('--end',end);$('#acts').style.setProperty('--end',(d+1.6)+'s');
 }
-$('#p-body').oninput=e=>$('#p-count').textContent=e.target.value.length+' / 1000';
-$('#b-pnav').onclick=home;
-$('#b-psend').onclick=async()=>{
-  const body=$('#p-body').value.trim(),err=$('#p-err');
-  if(!profUser)return;if(!body){err.textContent='اكتب الرسالة الأول';return}
-  const last=+localStorage.getItem('last')||0;if(Date.now()-last<30000){err.textContent='استنى شوية قبل ما تبعت تاني';return}
-  err.textContent='';$('#b-psend').disabled=true;$('#b-psend').textContent='بنبعت...';
-  try{await addDoc(collection(db,'messages'),{toUid:profUser.uid,toUser:profUser.user,body,createdAt:serverTimestamp(),readAt:null,hidden:false});
-    try{localStorage.setItem('last',Date.now())}catch(e){}$('#p-form').hidden=true;$('#p-done').hidden=false}
-  catch(e){console.error(e);err.textContent='معرفناش نبعت الرسالة، جرب تاني'}
-  $('#b-psend').disabled=false;$('#b-psend').textContent='ابعت الهمسة 🤍';
-};
-$('#b-again').onclick=()=>{$('#p-body').value='';$('#p-count').textContent='0 / 1000';$('#p-form').hidden=false;$('#p-done').hidden=true};
-$('#b-mine').onclick=()=>{history.replaceState(null,'',base());me||admin?route():openAuth('reg')};
+$('#reply').onclick=()=>{history.replaceState(null,'',location.pathname+location.search);$('#to').value=from;$('#from').value='';$('#again').click()};
+$('#fresh').onclick=()=>{history.replaceState(null,'',location.pathname+location.search);$('#to').value='';$('#again').click()};
 
-/* ---- inbox ---- */
-const myLink=()=>base()+'#u='+me.username;
-const shareTxt=()=>'ابعتلي همسة مجهولة بكل صراحة 🤍\n'+myLink();
-$('#b-copy').onclick=()=>copy(myLink());
-$('#b-wa').onclick=()=>open('https://wa.me/?text='+encodeURIComponent(shareTxt()),'_blank');
-$('#b-share').onclick=async()=>{if(navigator.share){try{await navigator.share({text:shareTxt()})}catch(e){}}else copy(myLink())};
-async function showInbox(){
-  show('inbox');$('#i-title').textContent='صندوق '+me.name;$('#i-link').textContent=myLink();$('#i-list').innerHTML='<p class="sub" style="text-align:center">بنحمل...</p>';
-  try{
-    const s=await getDocs(query(collection(db,'messages'),where('toUid','==',me.uid)));
-    const all=s.docs.map(d=>({id:d.id,...d.data()})).filter(m=>!m.hidden).sort((a,b)=>ms(b.createdAt)-ms(a.createdAt));
-    const fresh=all.filter(m=>!m.readAt);
-    $('#i-stats').innerHTML=[[all.length,'رسايل'],[fresh.length,'جديدة'],[0,'']].slice(0,2).map(([n,l])=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`).join('');$('#i-stats').style.gridTemplateColumns='repeat(2,1fr)';
-    $('#i-list').innerHTML=all.length?all.map(m=>`<div class="mcard"><div class="mmeta">${fmt(m.createdAt)} ${m.readAt?'':'<span class="new">· 🆕 جديدة</span>'}</div><div class="mbody">${esc(m.body)}</div><button class="btn ghost" data-hide="${m.id}">إخفاء</button></div>`).join(''):'<p class="sub" style="text-align:center;padding:30px">لسه مفيش رسايل. شارك لينك صفحتك 🤍</p>';
-    $$('[data-hide]').forEach(b=>b.onclick=async()=>{try{await updateDoc(doc(db,'messages',b.dataset.hide),{hidden:true});b.closest('.mcard').remove()}catch(e){toast('معرفناش نخفيها')}});
-    fresh.forEach(m=>updateDoc(doc(db,'messages',m.id),{readAt:serverTimestamp()}).catch(()=>{}));
-  }catch(e){console.error(e);$('#i-list').innerHTML='<p style="color:#ff91aa;text-align:center;padding:30px">حصل خطأ في تحميل الرسايل</p>'}
+function petals(){
+  const a=$('#petals');if(a.children.length)return;const f=['🌸','🌷','💗','✿'];
+  for(let i=0;i<24;i++){const p=document.createElement('span');p.className='petal';p.textContent=f[i%4];p.style.left=Math.random()*100+'%';p.style.fontSize=(12+Math.random()*17)+'px';p.style.animationDuration=(7+Math.random()*10)+'s';p.style.animationDelay=(Math.random()*12)+'s';a.appendChild(p)}
 }
-
-/* ---- admin ---- */
-let all=[];
-async function showAdmin(){
-  show('adminp');
-  try{
-    const [m,u]=await Promise.all([getDocs(query(collection(db,'messages'),orderBy('createdAt','desc'))),getDocs(collection(db,'usernames'))]);
-    all=m.docs.map(d=>({id:d.id,...d.data()}));
-    $('#a-stats').innerHTML=[[all.length,'كل الرسايل'],[all.filter(x=>!x.readAt).length,'مش مقروءة'],[u.size,'حسابات']].map(([n,l])=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`).join('');list();
-  }catch(e){console.error(e);$('#a-list').innerHTML='<p style="color:#ff91aa;text-align:center;padding:30px">مقدرتش أحمل الرسايل. راجع قواعد Firestore.</p>'}
-}
-function list(){
-  const f=$('#a-filter').value.toLowerCase().trim();
-  const r=all.filter(m=>!f||(m.toUser||'').includes(f)||(m.body||'').toLowerCase().includes(f));
-  $('#a-list').innerHTML=r.length?r.map(m=>`<div class="mcard"><div class="mto">إلى @${esc(m.toUser)}</div><div class="mmeta">${fmt(m.createdAt)} · ${m.readAt?'✅ اتقرأت':'🆕 جديدة'}${m.hidden?' · 🙈 مخفية عند صاحبها':''}</div><div class="mbody">${esc(m.body)}</div></div>`).join(''):'<p class="sub" style="text-align:center;padding:30px">مفيش رسايل</p>';
-}
-$('#a-filter').oninput=list;
-</script></body></html>
+petals();route();
+</script>
+</body>
+</html>
